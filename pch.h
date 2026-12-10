@@ -1,5 +1,10 @@
 #pragma once
 
+#ifndef _WIN32
+// macOS: see mac/pch_mac.h
+#include "mac/pch_mac.h"
+#else
+
 // Windows headers - must be before GDI+ and ATL
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX
@@ -78,3 +83,5 @@
 
 // UI Headers - Makes uie::window available to everyone
 #include "ui/control_panel_cui.h"
+
+#endif // _WIN32

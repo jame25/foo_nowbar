@@ -1,5 +1,14 @@
 #pragma once
 
+#ifndef _WIN32
+// macOS: foo_artwork bridge is not available; provide inert stubs.
+inline void clear_pending_online_artwork() {}
+inline bool is_artwork_bridge_available() { return false; }
+inline void request_online_artwork(const char*, const char*) {}
+inline bool init_artwork_bridge() { return false; }
+inline void shutdown_artwork_bridge() {}
+#else
+
 #include <windows.h>
 #include <functional>
 
@@ -51,3 +60,5 @@ HBITMAP get_pending_online_artwork();
 
 // Check if online artwork is currently loaded for the given artist/title
 bool is_online_artwork_loaded_for(const char* artist, const char* title);
+
+#endif // _WIN32

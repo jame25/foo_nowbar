@@ -1,6 +1,11 @@
 #pragma once
 
 #include "pch.h"
+
+#ifndef _WIN32
+// macOS: portable subset of the settings API, backed by cfg_var.
+#include "mac/nowbar_settings.h"
+#else
 #include "resource.h"
 
 // GUID for the Now Bar preferences page (defined in preferences.cpp)
@@ -217,3 +222,5 @@ public:
     GUID get_parent_guid() override;
     preferences_page_instance::ptr instantiate(HWND parent, preferences_page_callback::ptr callback) override;
 };
+
+#endif // _WIN32

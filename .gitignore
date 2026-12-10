@@ -1,0 +1,8 @@
+# build
+/build/
+/build-mac/
+/build-sdk/
+/third_party/
+*.lib
+*.pdb
+*.fb2k-component
